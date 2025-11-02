@@ -10,6 +10,11 @@ class LinearBoard():
     o otro jugador
     None un espacio vacío
     """
+    @classmethod
+    def fromList(cls, list):
+        board = cls()
+        board._column = list
+        return board
 
     def __init__(self):
         """
@@ -17,6 +22,15 @@ class LinearBoard():
         """
         self._column = [None for i in range(BOARD_LENGTH)]
 
+    def __eq__(self, other):
+        if not isinstance(other, self.__class__):
+            return False
+        else:
+            return self._column == other._column
+        
+    def __hash__(self):
+        return hash(self._column)
+        
     def add(self, char):
         """
         Juega en la primera posicion disponible
